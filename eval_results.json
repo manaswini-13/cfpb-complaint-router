@@ -1,0 +1,329 @@
+{
+  "config": {
+    "sample_file": "data\\raw\\complaints_sample.parquet",
+    "router_model": "models\\router_tfidf_linsvc.joblib",
+    "kb_dir": "data\\knowledge_base",
+    "total_rows": 5000,
+    "test_size": 0.2,
+    "n_samples": 20,
+    "top_k": 3,
+    "seed": 42,
+    "llm_judge_requested": false
+  },
+  "routing_holdout": {
+    "holdout_rows": 1000,
+    "accuracy": 0.823,
+    "macro_f1": 0.77,
+    "weighted_f1": 0.8243,
+    "per_class": {
+      "credit_card": {
+        "precision": 0.7143,
+        "recall": 0.7368,
+        "f1_score": 0.7254,
+        "support": 95
+      },
+      "credit_reporting": {
+        "precision": 0.9074,
+        "recall": 0.8772,
+        "f1_score": 0.8921,
+        "support": 570
+      },
+      "debt_collection": {
+        "precision": 0.6879,
+        "recall": 0.6978,
+        "f1_score": 0.6929,
+        "support": 139
+      },
+      "mortgages_and_loans": {
+        "precision": 0.735,
+        "recall": 0.7818,
+        "f1_score": 0.7577,
+        "support": 110
+      },
+      "retail_banking": {
+        "precision": 0.7527,
+        "recall": 0.814,
+        "f1_score": 0.7821,
+        "support": 86
+      }
+    }
+  },
+  "triage_slice": {
+    "n_evaluated": 20,
+    "triage_modes": [
+      "extractive_fallback"
+    ],
+    "routing_accuracy": 0.65,
+    "avg_top_chunk_score": 0.5339,
+    "non_empty_memo_rate": 1.0,
+    "avg_grounding_overlap_ratio": 0.8692
+  },
+  "llm_judge": {
+    "enabled": false,
+    "status": "disabled",
+    "n_judged": 0,
+    "avg_groundedness_score": null
+  },
+  "samples": [
+    {
+      "row_index": 3918,
+      "true_product": "debt_collection",
+      "predicted_product": "debt_collection",
+      "routing_correct": true,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "debt_collection.md",
+      "top_chunk_score": 0.5024,
+      "memo_non_empty": true,
+      "memo_length_chars": 976,
+      "grounding_overlap_ratio": 0.8627,
+      "text_preview": "friday contacted numerous time said locator trying issue paperwork case needed contact gave message intending give proceeded contact daughter threatened come stated contacted husba"
+    },
+    {
+      "row_index": 3497,
+      "true_product": "credit_reporting",
+      "predicted_product": "credit_reporting",
+      "routing_correct": true,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "credit_reporting.md",
+      "top_chunk_score": 0.536,
+      "memo_non_empty": true,
+      "memo_length_chars": 1034,
+      "grounding_overlap_ratio": 0.8716,
+      "text_preview": "recently reviewed credit profile noticed inaccuracy false accusation fraudulent account"
+    },
+    {
+      "row_index": 2879,
+      "true_product": "credit_reporting",
+      "predicted_product": "mortgages_and_loans",
+      "routing_correct": false,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "mortgages_and_loans.md",
+      "top_chunk_score": 0.482,
+      "memo_non_empty": true,
+      "memo_length_chars": 951,
+      "grounding_overlap_ratio": 0.8641,
+      "text_preview": "submitted request lexis nexis provide copy consumer report received letter instruction retrieve report online work contacted email around address day ask call customer service line"
+    },
+    {
+      "row_index": 1942,
+      "true_product": "mortgages_and_loans",
+      "predicted_product": "credit_reporting",
+      "routing_correct": false,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "credit_card.md",
+      "top_chunk_score": 0.5282,
+      "memo_non_empty": true,
+      "memo_length_chars": 1034,
+      "grounding_overlap_ratio": 0.8716,
+      "text_preview": "shocked reviewed credit report found late payment current student loan disputed student loan account nelnet credit bureau shocked credit report today continues report incomplete un"
+    },
+    {
+      "row_index": 1930,
+      "true_product": "debt_collection",
+      "predicted_product": "credit_reporting",
+      "routing_correct": false,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "credit_card.md",
+      "top_chunk_score": 0.5335,
+      "memo_non_empty": true,
+      "memo_length_chars": 1034,
+      "grounding_overlap_ratio": 0.8716,
+      "text_preview": "submitting complaint credit control corp damaged financial emotional life negligent report account involved following account date opened original balance demanding item completely"
+    },
+    {
+      "row_index": 2290,
+      "true_product": "credit_reporting",
+      "predicted_product": "credit_reporting",
+      "routing_correct": true,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "credit_reporting.md",
+      "top_chunk_score": 0.5968,
+      "memo_non_empty": true,
+      "memo_length_chars": 1034,
+      "grounding_overlap_ratio": 0.8716,
+      "text_preview": "victim identity theft fcra block information resulting identity theft account belong writing request block following fraudulent account credit report immediately balance balance in"
+    },
+    {
+      "row_index": 3593,
+      "true_product": "debt_collection",
+      "predicted_product": "credit_card",
+      "routing_correct": false,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "credit_card.md",
+      "top_chunk_score": 0.6412,
+      "memo_non_empty": true,
+      "memo_length_chars": 1029,
+      "grounding_overlap_ratio": 0.8716,
+      "text_preview": "made payment full law firm merchant acceptance hired third party amount payment told plus court fee added representative spoke took information phone stated receive paid full lette"
+    },
+    {
+      "row_index": 2583,
+      "true_product": "credit_reporting",
+      "predicted_product": "credit_reporting",
+      "routing_correct": true,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "credit_reporting.md",
+      "top_chunk_score": 0.4021,
+      "memo_non_empty": true,
+      "memo_length_chars": 1034,
+      "grounding_overlap_ratio": 0.8716,
+      "text_preview": "called experian several time requested fraud alert removed also update personal information date birth incorrect credit profile"
+    },
+    {
+      "row_index": 777,
+      "true_product": "credit_reporting",
+      "predicted_product": "credit_reporting",
+      "routing_correct": true,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "credit_reporting.md",
+      "top_chunk_score": 0.4974,
+      "memo_non_empty": true,
+      "memo_length_chars": 1034,
+      "grounding_overlap_ratio": 0.8716,
+      "text_preview": "decided get credit pulled due couple collection letter continued recieve mail never heard place suspected identity theft reviewed report caught surprise couple thing never opened l"
+    },
+    {
+      "row_index": 1418,
+      "true_product": "credit_reporting",
+      "predicted_product": "credit_reporting",
+      "routing_correct": true,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "credit_card.md",
+      "top_chunk_score": 0.5528,
+      "memo_non_empty": true,
+      "memo_length_chars": 1034,
+      "grounding_overlap_ratio": 0.8716,
+      "text_preview": "requesting immediately delete information credit report isnt mine filed police report stating account mine identity may stolen included letter listed account know item ended upon c"
+    },
+    {
+      "row_index": 403,
+      "true_product": "credit_reporting",
+      "predicted_product": "credit_reporting",
+      "routing_correct": true,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "credit_reporting.md",
+      "top_chunk_score": 0.5882,
+      "memo_non_empty": true,
+      "memo_length_chars": 1034,
+      "grounding_overlap_ratio": 0.8716,
+      "text_preview": "hard period every country fighting required attention account found account inquiry never never applied requesting remove credit report personal information stolen used enclosed po"
+    },
+    {
+      "row_index": 4888,
+      "true_product": "credit_reporting",
+      "predicted_product": "credit_card",
+      "routing_correct": false,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "credit_card.md",
+      "top_chunk_score": 0.6017,
+      "memo_non_empty": true,
+      "memo_length_chars": 1029,
+      "grounding_overlap_ratio": 0.8716,
+      "text_preview": "citi bank issued visa credit card best buy year ago harassed constantly phone call day week several time day told stop turned account debt collection company took court secured jud"
+    },
+    {
+      "row_index": 4877,
+      "true_product": "credit_reporting",
+      "predicted_product": "mortgages_and_loans",
+      "routing_correct": false,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "credit_card.md",
+      "top_chunk_score": 0.4947,
+      "memo_non_empty": true,
+      "memo_length_chars": 951,
+      "grounding_overlap_ratio": 0.8641,
+      "text_preview": "applied mortgage denied said missed mortgage payment specialized loan service called specialized could explain thought late attached record payment complaint longer loan specialize"
+    },
+    {
+      "row_index": 3900,
+      "true_product": "credit_reporting",
+      "predicted_product": "debt_collection",
+      "routing_correct": false,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "debt_collection.md",
+      "top_chunk_score": 0.6023,
+      "memo_non_empty": true,
+      "memo_length_chars": 1033,
+      "grounding_overlap_ratio": 0.8716,
+      "text_preview": "ive trying get inaccurate information thats reported credit inaccurately quite time resolved company reporting item supposed credit numerous letter complaint last one ftc company p"
+    },
+    {
+      "row_index": 1824,
+      "true_product": "mortgages_and_loans",
+      "predicted_product": "mortgages_and_loans",
+      "routing_correct": true,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "mortgages_and_loans.md",
+      "top_chunk_score": 0.535,
+      "memo_non_empty": true,
+      "memo_length_chars": 951,
+      "grounding_overlap_ratio": 0.8641,
+      "text_preview": "shopped around ultimately ended going better mortgage loan told could get closed time offered extremely competitive rate plus lot closing credit beating competition stringing along"
+    },
+    {
+      "row_index": 900,
+      "true_product": "credit_reporting",
+      "predicted_product": "credit_reporting",
+      "routing_correct": true,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "credit_reporting.md",
+      "top_chunk_score": 0.5736,
+      "memo_non_empty": true,
+      "memo_length_chars": 1034,
+      "grounding_overlap_ratio": 0.8716,
+      "text_preview": "associated fighting since found inaccurate removed without luck making impossible need credit wise reporting negatively account reached bureau sever time nothing done"
+    },
+    {
+      "row_index": 2493,
+      "true_product": "mortgages_and_loans",
+      "predicted_product": "mortgages_and_loans",
+      "routing_correct": true,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "mortgages_and_loans.md",
+      "top_chunk_score": 0.4744,
+      "memo_non_empty": true,
+      "memo_length_chars": 980,
+      "grounding_overlap_ratio": 0.8627,
+      "text_preview": "hardship coronavirus contacted mortgage company ask deferment said whatever month pay would double amount next month weather working explained able working working capable paying o"
+    },
+    {
+      "row_index": 4189,
+      "true_product": "credit_reporting",
+      "predicted_product": "credit_reporting",
+      "routing_correct": true,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "credit_reporting.md",
+      "top_chunk_score": 0.6068,
+      "memo_non_empty": true,
+      "memo_length_chars": 1034,
+      "grounding_overlap_ratio": 0.8716,
+      "text_preview": "contacted company reporting account bankruptcy year ago randomly started report credit report even though never reaffirmed stated supervisor would call back never filed dispute maj"
+    },
+    {
+      "row_index": 3217,
+      "true_product": "credit_reporting",
+      "predicted_product": "credit_reporting",
+      "routing_correct": true,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "credit_reporting.md",
+      "top_chunk_score": 0.4418,
+      "memo_non_empty": true,
+      "memo_length_chars": 1034,
+      "grounding_overlap_ratio": 0.8716,
+      "text_preview": "ive victim identity theft account belong"
+    },
+    {
+      "row_index": 377,
+      "true_product": "mortgages_and_loans",
+      "predicted_product": "mortgages_and_loans",
+      "routing_correct": true,
+      "triage_mode": "extractive_fallback",
+      "top_chunk_source": "mortgages_and_loans.md",
+      "top_chunk_score": 0.4876,
+      "memo_non_empty": true,
+      "memo_length_chars": 951,
+      "grounding_overlap_ratio": 0.8641,
+      "text_preview": "called located ny find would handle lease end lease expiring advised sale manager could turn lease early penalty could smoothly transition new lease without owning last month payme"
+    }
+  ]
+}
